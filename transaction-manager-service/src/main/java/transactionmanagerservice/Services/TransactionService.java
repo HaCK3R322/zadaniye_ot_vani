@@ -13,12 +13,16 @@ import java.util.List;
 public class TransactionService {
     private final TransactionRepository transactionRepository;
 
-    public void makeTransaction(int id, int fromAccountId, int toAccountId, BigDecimal amount){
-        Transaction t = new Transaction(id, fromAccountId, toAccountId, amount, "PENDING");
+    public void makeTransaction(int fromAccountId, int toAccountId, BigDecimal amount){
+        Transaction t = new Transaction();
+        t.setFromAccountId(fromAccountId);
+        t.setToAccountId(toAccountId);
+        t.setAmount(amount);
+        t.setStatus("PENDING");
         transactionRepository.save(t);
     }
 
     public Transaction getTransaction(int id){return transactionRepository.findById(id);}
 
-    public List<Transaction> getAllTransactions(int id){return transactionRepository.findAll();}
+    public List<Transaction> getAllTransactions(){return transactionRepository.findAll();}
 }
