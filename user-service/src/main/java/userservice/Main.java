@@ -10,3 +10,5 @@ public class Main {
         ApplicationContext context = SpringApplication.run(Main.class, args);
     }
 }
+
+// TODO: переименуй пакеты - они должны начинаться с маленькой буквы, это стандарт

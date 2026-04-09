@@ -31,4 +31,8 @@ public class UserController {
     public User getUser(@PathVariable("id") int id){
         return userService.getUser(id);
     }
+
+    // Кроме прочего, зачастую ты не хочешь работать с сущностями базы через открытые эндпоинты
+    // TODO: завести себе UserDto, и работать с ним на контроллере. Надо будет написать маппер User <=> UserDto
+    // Да и в целом хорошей практикой будет работать с UserGetRequst {} UserGetResponse как дто
 }

@@ -7,6 +7,11 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
+/**
+ * Классно, что ты смог разобраться с jdbc.
+ * Давай попробуем перейти в сервисах теперь на JPA.
+ * Поищи про аннтоацию @Query
+ */
 @Repository
 @AllArgsConstructor
 public class UserRepository {
