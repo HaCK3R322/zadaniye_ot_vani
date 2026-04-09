@@ -11,16 +11,22 @@ import userservice.Services.UserService;
 import java.util.List;
 
 @RestController
+
+// TODO: обычно так не делают, тк потом тяжело искать эндпоинт целиком.
+// Лучше зашей полные пути /users, /users/{id} для каждой ручки
 @RequestMapping("/users")
+
 @AllArgsConstructor
 public class UserController {
    private final UserService userService;
 
+    // Если что, это и называют ручкой
     @GetMapping
     public List<User> getAllUsers(){
         return userService.getAllUsers();
     }
 
+    // Это тоже ручка
     @GetMapping("/{id}")
     public User getUser(@PathVariable("id") int id){
         return userService.getUser(id);
